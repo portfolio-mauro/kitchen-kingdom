@@ -551,6 +551,19 @@ body {
   width: 878px;
 }
 
+/* In flow after t4, back on the left to keep the zig-zag */
+.t5 {
+  margin-top: 80px;
+  width: 615px;
+}
+
+.t-author-logo {
+  display: inline-block;
+  vertical-align: middle;
+  height: 60px;
+  width: auto;
+}
+
 .t-quote {
   font-size: 57px;
   font-weight: 700;
@@ -1263,7 +1276,8 @@ body {
   .t1,
   .t2,
   .t3,
-  .t4 {
+  .t4,
+  .t5 {
     position: static;
     width: 64%;
     margin: 0;
@@ -1447,7 +1461,8 @@ body {
   .t1,
   .t2,
   .t3,
-  .t4 {
+  .t4,
+  .t5 {
     position: static;
     width: 100%;
     margin: 0;
@@ -1818,7 +1833,8 @@ body {
   .t1,
   .t2,
   .t3,
-  .t4 {
+  .t4,
+  .t5 {
     position: static;
     width: 100%;
     margin: 0;
