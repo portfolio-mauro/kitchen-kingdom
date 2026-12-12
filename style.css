@@ -829,7 +829,7 @@ body {
 .story-photos {
   position: relative;
   width: 520px;
-  height: 800px;
+  height: 700px;
   flex-shrink: 0;
   margin: 0 auto;
 }
@@ -854,32 +854,23 @@ body {
   transform: rotate(-4.38deg);
 }
 
-.photo-w2 {
-  left: 0;
-  top: 300px;
-  width: 240px;
-  height: 240px;
-  transform: rotate(-5.62deg);
-}
-
 .photo-w3 {
-  left: 260px;
-  top: 330px;
-  width: 240px;
-  height: 240px;
+  left: 240px;
+  top: 320px;
+  width: 260px;
+  height: 260px;
   transform: rotate(7deg);
 }
 
 .photo-w4 {
-  left: 120px;
-  top: 520px;
+  left: 20px;
+  top: 410px;
   width: 280px;
   height: 280px;
   transform: rotate(-2.5deg);
 }
 
 .photo-w1 img,
-.photo-w2 img,
 .photo-w3 img,
 .photo-w4 img {
   width: 100%;
@@ -920,6 +911,8 @@ body {
 .game-card.ac {
   width: 265px;
   height: 369px;
+  /* ~12px corners at full size; percentages keep them in proportion at smaller breakpoints */
+  border-radius: 4.5% / 3.25%;
 }
 
 /* default: stacked (all cards centred on ac2's position) */
@@ -995,6 +988,8 @@ body {
 .game-card.ev {
   width: 272px;
   height: 378px;
+  /* ~12px corners at full size, matching the action cards */
+  border-radius: 4.4% / 3.2%;
 }
 
 .ev1 {
@@ -1048,6 +1043,8 @@ body {
 .game-card.up {
   width: 272px;
   height: 378px;
+  /* ~12px corners at full size, matching the action and event cards */
+  border-radius: 4.4% / 3.2%;
 }
 
 /* card-upgrade-1.webp is landscape (unlike the other portrait upgrade card).
@@ -1056,6 +1053,8 @@ body {
 .game-card.up.up1 {
   width: 531px;
   height: 378px;
+  /* wider box, so a smaller horizontal % gives the same ~12px corner */
+  border-radius: 2.26% / 3.2%;
 }
 
 .up1 {
@@ -1133,17 +1132,12 @@ body {
 }
 
 .aim-sticker {
-  width: 597px;
-  height: 597px;
-  border-radius: 20px;
-  overflow: hidden;
-  transform: rotate(19.7deg);
+  width: 100%;
 }
 
 .aim-sticker img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 
@@ -1565,15 +1559,10 @@ body {
     height: 540px;
   }
 
-  .aim-sticker {
-    width: 420px;
-    height: 420px;
-  }
-
   /* Story photos */
   .story-photos {
     width: 380px;
-    height: 585px;
+    height: 512px;
   }
 
   .photo-w1 {
@@ -1582,23 +1571,16 @@ body {
     height: 248px;
   }
 
-  .photo-w2 {
-    left: 0;
-    top: 219px;
-    width: 175px;
-    height: 175px;
-  }
-
   .photo-w3 {
-    left: 190px;
-    top: 241px;
-    width: 175px;
-    height: 175px;
+    left: 175px;
+    top: 234px;
+    width: 190px;
+    height: 190px;
   }
 
   .photo-w4 {
-    left: 88px;
-    top: 380px;
+    left: 15px;
+    top: 300px;
     width: 205px;
     height: 205px;
   }
@@ -1900,7 +1882,7 @@ body {
     width: 100%;
     max-width: 340px;
     height: auto;
-    aspect-ratio: 520 / 800;
+    aspect-ratio: 520 / 700;
     margin: 0 auto;
     order: 1;
   }
@@ -1909,28 +1891,21 @@ body {
     left: 1.7%;
     top: 0;
     width: 93%;
-    height: 42.5%;
-  }
-
-  .photo-w2 {
-    left: 0;
-    top: 37.5%;
-    width: 46%;
-    height: 30%;
+    height: 48.6%;
   }
 
   .photo-w3 {
-    left: 50%;
-    top: 41%;
-    width: 46%;
-    height: 30%;
+    left: 46.2%;
+    top: 45.7%;
+    width: 50%;
+    height: 37.1%;
   }
 
   .photo-w4 {
-    left: 23%;
-    top: 65%;
-    width: 54%;
-    height: 35%;
+    left: 3.8%;
+    top: 58.6%;
+    width: 53.8%;
+    height: 40%;
   }
 
   /* Card stacks — ~50% scale */
@@ -2020,11 +1995,6 @@ body {
     width: 280px;
     height: 280px;
     margin: 0 auto;
-  }
-
-  .aim-sticker {
-    width: 218px;
-    height: 218px;
   }
 
   /* FFA / Dan Dah */
