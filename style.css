@@ -3,6 +3,7 @@
   src: url('assets/Kitchenkingdomiconsv2-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: block;
 }
 
 .kk-icon {
@@ -10,6 +11,14 @@
   font-style: normal;
   font-weight: normal;
 }
+
+/* Glyphs come from CSS so the letters aren't indexed or copied as text */
+.kk-ice::before { content: "H"; }
+.kk-action::before { content: "A"; }
+.kk-attack::before { content: "I"; }
+.kk-event::before { content: "B"; }
+.kk-defense::before { content: "G"; }
+.kk-upgrade::before { content: "f"; }
 
 *,
 *::before,
