@@ -2408,3 +2408,163 @@ input:focus-visible,
     min-width: 0;
   }
 }
+
+/* ─── TEAM PHOTOS (Then / Now polaroids) ─────────────── */
+/* Starts stacked (Now on top of Then), fans out when scrolled into view,
+   like the card stacks. .fanned is added by the IntersectionObserver in index.html.
+   Fanned, the two photos sit almost side by side with only a slight overlap. */
+.team-photos {
+  position: relative;
+  flex-shrink: 0;
+  width: 550px;
+  height: 420px;
+  /* keep clear of the team text, including the rotated corners */
+  margin-left: 56px;
+  --tp-tx: -270px;
+  --tp-ty: 40px;
+}
+
+.tp {
+  position: absolute;
+  width: 280px;
+  aspect-ratio: 1112 / 1353;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.tp img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tp-then {
+  left: 0;
+  top: 40px;
+  transform: rotate(0deg);
+}
+
+.tp-now {
+  left: 270px;
+  top: 0;
+  transform: translate(var(--tp-tx), var(--tp-ty)) rotate(0deg);
+}
+
+@keyframes tp-then-fan {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-7deg); }
+}
+
+@keyframes tp-now-fan {
+  from { transform: translate(var(--tp-tx), var(--tp-ty)) rotate(0deg); }
+  to { transform: rotate(6deg); }
+}
+
+.team-photos.fanned .tp-then {
+  animation: tp-then-fan 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
+
+.team-photos.fanned .tp-now {
+  animation: tp-now-fan 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) 0.12s both;
+}
+
+@media (max-width: 1200px) {
+  .team-photos {
+    width: 400px;
+    height: 320px;
+    margin-left: 40px;
+    --tp-tx: -195px;
+    --tp-ty: 30px;
+  }
+
+  .tp {
+    width: 205px;
+  }
+
+  .tp-then {
+    top: 30px;
+  }
+
+  .tp-now {
+    left: 195px;
+  }
+}
+
+@media (max-width: 767px) {
+  .team-photos {
+    width: 280px;
+    height: 230px;
+    margin: 0 auto;
+    --tp-tx: -145px;
+    --tp-ty: 20px;
+  }
+
+  .tp {
+    width: 135px;
+  }
+
+  .tp-then {
+    top: 20px;
+  }
+
+  .tp-now {
+    left: 145px;
+  }
+}
+
+/* Desktop/tablet: centre the photos vertically against the team text */
+.team-photos {
+  align-self: center;
+}
+
+/* Mobile: photos sit between the "Meet the Team" heading and the text.
+   The text block's children join the row's flex column so they can be reordered. */
+@media (max-width: 767px) {
+  #team {
+    gap: 24px;
+  }
+
+  #team > .feature-text {
+    display: contents;
+  }
+
+  #team > .feature-text > * {
+    order: 3;
+  }
+
+  #team > .feature-text > .section-heading {
+    order: 1;
+  }
+
+  #team > .team-photos {
+    order: 2;
+    margin: 16px auto;
+  }
+}
+
+/* No motion: show the photos already fanned out */
+@media (prefers-reduced-motion: reduce) {
+  .team-photos .tp-then,
+  .team-photos.fanned .tp-then {
+    animation: none;
+    transform: rotate(-7deg);
+  }
+
+  .team-photos .tp-now,
+  .team-photos.fanned .tp-now {
+    animation: none;
+    transform: rotate(6deg);
+  }
+}
+
+/* Salt character now sits under the end-of-page button */
+.end-cta {
+  flex-direction: column;
+  align-items: center;
+  gap: 120px;
+}
+
+@media (max-width: 767px) {
+  .end-cta {
+    gap: 64px;
+  }
+}

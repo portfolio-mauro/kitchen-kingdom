@@ -37,7 +37,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            ['.ac-stack', '.ev-stack', '.up-stack'].forEach(function (sel) {
+            ['.ac-stack', '.ev-stack', '.up-stack', '.team-photos'].forEach(function (sel) {
                 var el = document.querySelector(sel);
                 if (el) {
                     new IntersectionObserver(function (entries, obs) {
@@ -733,16 +733,15 @@
             <div class="feature-text">
                 <h2 class="section-heading">Meet the Team</h2>
                 <p class="section-body">
-                    Never Played Games is the hard labour of two childhood friends. Mauro, the game designer, is a professional
-                    user experience
-                    designer and has loads of experience in user research and playtesting, which helped perfect this
-                    game.</p>
+                    Never Played Games was founded by two friends who grew up together. Designer Mauro has a master's in
+                    user experience and service design and a background in user research and playtesting, including
+                    work on the mobile game Jurassic World Alive.</p>
                 <p class="section-body">Illustrator <a href="http://instagram.com/dandah.art" target="_blank"
                         aria-label="Dan Dah on Instagram">Dan Dah</a> brings the kitchen to life with his
                     whimsical, humorous characters.
                 </p>
                 <p class="section-body">
-                    After ~200 playtests, showings at tons of conventions and design events,
+                    After ~200 playtests, showings at conventions and design events,
                     and a 2026 SAGA finalist spot, they've built the game they always wanted to play: fast, full of
                     laughs, and close until the very last turn, when the crown can be snatched from right under your
                     nose.
@@ -793,14 +792,22 @@
                     </a>
                 </div>
             </div>
-            <div class="dan-dah-salt">
-                <img src="assets/char-salt.webp" alt="Annoyed salt character">
+            <div class="team-photos">
+                <div class="tp tp-then">
+                    <img src="assets/Then.webp" alt="Mauro and Dan as kids, arms around each other">
+                </div>
+                <div class="tp tp-now">
+                    <img src="assets/Now.webp" alt="Mauro and Dan today, still friends">
+                </div>
             </div>
         </section>
 
         <!-- END CTA: scrolls back up to the waitlist form -->
         <section class="end-cta">
             <a class="btn-primary" href="#mc-waitlist">Get Early Bird Price</a>
+            <div class="dan-dah-salt">
+                <img src="assets/char-salt.webp" alt="Annoyed salt character">
+            </div>
         </section>
 
     </div><!-- /.page -->
