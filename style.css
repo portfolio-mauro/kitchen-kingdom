@@ -2377,3 +2377,34 @@ input:focus-visible,
   width: auto;
   padding: 0 48px;
 }
+
+/* ─── EARLY BIRD CTA ─────────────────────────────────── */
+/* Signup sits right under the hero; give it room from the hero image */
+.page > .waitlist-section:first-child {
+  margin-top: 96px;
+}
+
+/* "Get Early Bird Price" is longer than the old label: let the hero button grow */
+.hero-buttons .btn-primary {
+  width: auto;
+  min-width: 233px;
+  padding: 0 36px;
+}
+
+@media (max-width: 1200px) {
+  .hero-buttons .btn-primary {
+    min-width: 190px;
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page > .waitlist-section:first-child {
+    margin-top: 48px;
+  }
+
+  .hero-buttons .btn-primary {
+    width: 100%;
+    min-width: 0;
+  }
+}

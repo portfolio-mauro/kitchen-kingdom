@@ -68,7 +68,7 @@
             <li><a href="#trailer">Videos</a></li>
             <li><a href="#gameplay">Gameplay</a></li>
         </ul>
-        <a class="nav-cta" href="#mc-waitlist">Join Waitlist</a>
+        <a class="nav-cta" href="#mc-waitlist">Get Early Bird</a>
     </nav>
 
     <!-- ── HERO ─────────────────────────────────────────────── -->
@@ -83,7 +83,7 @@
         <p class="hero-title1">RULE THE</p>
         <h1 class="hero-title2">KITCHEN KINGDOM</h1>
         <div class="hero-buttons">
-            <a class="btn-primary" href="#mc-waitlist">Join Waitlist</a>
+            <a class="btn-primary" href="#mc-waitlist">Get Early Bird Price</a>
             <a class="btn-secondary" href="#trailer">Watch Videos</a>
         </div>
         <div class="hero-badge">
@@ -93,6 +93,51 @@
 
     <!-- ── PAGE CONTENT ───────────────────────────────────── -->
     <div class="page">
+
+        <!-- WAITLIST FORM -->
+        <section class="waitlist-section" id="mc-waitlist">
+            <h2 class="section-heading"><!--Enter the Giveaway & -->Get the Early Bird Price</h2>
+            <p class="section-body">Sign up and be first in line for early bird pricing when we launch on Kickstarter.</p>
+            <script async src="https://eocampaign1.com/form/35eee478-516c-11f1-b558-67defba4d3c4.js"
+                data-form="35eee478-516c-11f1-b558-67defba4d3c4"></script>
+            <script>
+                (function () {
+                    var observer = new MutationObserver(function () {
+                        var consent = document.querySelector('.emailoctopus-form-row-consent');
+                        var submit = document.querySelector('.emailoctopus-form input[type="submit"]');
+                        if (consent && submit) {
+                            var checkbox = consent.querySelector('input[type="checkbox"]');
+                            var emailInput = document.querySelector('.emailoctopus-form input[type="email"]');
+                            if (checkbox) checkbox.required = true;
+                            submit.parentNode.insertBefore(consent, submit);
+                            submit.value = 'Get Early Bird Price';
+                            submit.disabled = true;
+                            function updateButton() {
+                                var emailOk = emailInput && emailInput.value.trim() !== '' && emailInput.validity.valid;
+                                var consentOk = checkbox && checkbox.checked;
+                                submit.disabled = !(emailOk && consentOk);
+                            }
+                            if (emailInput) emailInput.addEventListener('input', updateButton);
+                            if (checkbox) checkbox.addEventListener('change', updateButton);
+                            observer.disconnect();
+                        }
+                    });
+                    observer.observe(document.getElementById('mc-waitlist'), { childList: true, subtree: true });
+                })();
+            </script>
+            <!--<p style="font-size: 14px; color: #ffffff; opacity: 0.8;">Terms & Conditions: By entering, you agree to
+                sign up to receive newsletters and special offers from Never Played Games. Contest begins at 8:00 am MST
+                on June 15, 2026, and closes at 6:00 pm MST on September 11, 2026. Entrants must complete the entry
+                submission form above and be at least 18 years of age (or 13+ with parental consent). No purchase
+                necessary. You may opt out of these emails at any time. The winner will be randomly selected and
+                notified via email on September 12, 2026. If the prize is not claimed within 5 business days, a new
+                winner will be randomly selected and notified via email. Winner must be located in Canada (except
+                Quebec) or Switzerland. Void where prohibited by law. The prize value is equal to a copy of the board
+                game Captain Flip (retail value of $30 CAD). Never Played Games reserves the right to substitute a prize
+                of equal or greater value.
+            </p>
+            <img src="assets/Giveaway.webp" alt="Captain Flip Giveaway" class="giveaway-img">-->
+        </section>
 
         <img src="assets/Bleder-Export.webp"
             alt="A 3D render of the Kitchen Kingdom game board with all components laid out on a table"
@@ -138,50 +183,6 @@
                     <span class="val">2 - 6</span>
                 </div>
             </div>
-        </section>
-
-        <!-- WAITLIST FORM -->
-        <section class="waitlist-section" id="mc-waitlist">
-            <h2 class="section-heading"><!--Enter the Giveaway & -->Join the Waitlist</h2>
-            <p class="section-body">Be the first to know when Kitchen Kingdom launches on Kickstarter.</p>
-            <script async src="https://eocampaign1.com/form/35eee478-516c-11f1-b558-67defba4d3c4.js"
-                data-form="35eee478-516c-11f1-b558-67defba4d3c4"></script>
-            <script>
-                (function () {
-                    var observer = new MutationObserver(function () {
-                        var consent = document.querySelector('.emailoctopus-form-row-consent');
-                        var submit = document.querySelector('.emailoctopus-form input[type="submit"]');
-                        if (consent && submit) {
-                            var checkbox = consent.querySelector('input[type="checkbox"]');
-                            var emailInput = document.querySelector('.emailoctopus-form input[type="email"]');
-                            if (checkbox) checkbox.required = true;
-                            submit.parentNode.insertBefore(consent, submit);
-                            submit.disabled = true;
-                            function updateButton() {
-                                var emailOk = emailInput && emailInput.value.trim() !== '' && emailInput.validity.valid;
-                                var consentOk = checkbox && checkbox.checked;
-                                submit.disabled = !(emailOk && consentOk);
-                            }
-                            if (emailInput) emailInput.addEventListener('input', updateButton);
-                            if (checkbox) checkbox.addEventListener('change', updateButton);
-                            observer.disconnect();
-                        }
-                    });
-                    observer.observe(document.getElementById('mc-waitlist'), { childList: true, subtree: true });
-                })();
-            </script>
-            <!--<p style="font-size: 14px; color: #ffffff; opacity: 0.8;">Terms & Conditions: By entering, you agree to
-                sign up to receive newsletters and special offers from Never Played Games. Contest begins at 8:00 am MST
-                on June 15, 2026, and closes at 6:00 pm MST on September 11, 2026. Entrants must complete the entry
-                submission form above and be at least 18 years of age (or 13+ with parental consent). No purchase
-                necessary. You may opt out of these emails at any time. The winner will be randomly selected and
-                notified via email on September 12, 2026. If the prize is not claimed within 5 business days, a new
-                winner will be randomly selected and notified via email. Winner must be located in Canada (except
-                Quebec) or Switzerland. Void where prohibited by law. The prize value is equal to a copy of the board
-                game Captain Flip (retail value of $30 CAD). Never Played Games reserves the right to substitute a prize
-                of equal or greater value.
-            </p>
-            <img src="assets/Giveaway.webp" alt="Captain Flip Giveaway" class="giveaway-img">-->
         </section>
 
         <!-- GAMEPLAY VIDEO -->
@@ -799,7 +800,7 @@
 
         <!-- END CTA: scrolls back up to the waitlist form -->
         <section class="end-cta">
-            <a class="btn-primary" href="#mc-waitlist">Join the Waitlist</a>
+            <a class="btn-primary" href="#mc-waitlist">Get Early Bird Price</a>
         </section>
 
     </div><!-- /.page -->
