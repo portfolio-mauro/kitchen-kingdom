@@ -2568,3 +2568,161 @@ input:focus-visible,
     gap: 64px;
   }
 }
+
+/* ─── LAUNCH DATE (under the signup text) ────────────── */
+.launch-date {
+  color: #71DBFF;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .launch-date {
+    font-size: 18px;
+  }
+}
+
+/* ─── MID-PAGE CTAs ──────────────────────────────────── */
+/* Extra "Get Early Bird Price" buttons between sections. The negative margin
+   pulls each button closer to the section above, so it doesn't float alone
+   in the big .page gap. */
+.cta-row {
+  display: flex;
+  justify-content: center;
+  margin-top: -140px;
+}
+
+.cta-row .btn-primary {
+  width: auto;
+  padding: 0 48px;
+}
+
+@media (max-width: 1200px) {
+  .cta-row {
+    margin-top: -80px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cta-row {
+    margin-top: -32px;
+  }
+
+  .cta-row .btn-primary {
+    width: 100%;
+  }
+}
+
+/* ─── FAQ (next to the salt, above the end button) ───── */
+/* Full width, so the FAQ's width doesn't depend on whether a question is open
+   (.page centres its children, which would otherwise shrink-wrap this section) */
+.end-cta {
+  width: 100%;
+}
+
+.faq-row {
+  width: 1404px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.faq {
+  width: 726px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq .section-heading {
+  margin-bottom: 16px;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--nav-border);
+  padding: 20px 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-size: 24px;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: #71DBFF;
+  font-size: 32px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq details p {
+  margin-top: 12px;
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+/* Links in FAQ answers look like the answer text, just underlined (same as .section-body a) */
+.faq details a {
+  color: inherit;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.faq details a:hover {
+  color: #ccc;
+}
+
+@media (max-width: 1559px) {
+  .faq-row {
+    width: 100%;
+  }
+
+  .faq {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .faq-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .faq {
+    width: 100%;
+  }
+
+  .faq summary {
+    font-size: 18px;
+  }
+
+  .faq details p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after {
+    transition: none;
+  }
+}
