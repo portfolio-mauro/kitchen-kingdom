@@ -85,10 +85,10 @@
 
             <!-- Stripe Payment Link (LIVE, plink_1UfrdTPH4I1weWzSRL1D6Cwx).
                  Sandbox test link for local testing: https://buy.stripe.com/test_5kQ14p5HMcuK2nV5UYdwc00 -->
-            <a class="btn-primary" id="vip-buy" href="https://buy.stripe.com/fZu3cxb2n3HM3wqchP0x200">Become a
+            <a class="btn-primary" id="vip-buy" data-cta="vip-buy" href="https://buy.stripe.com/fZu3cxb2n3HM3wqchP0x200">Become a
                 VIP for $2</a>
             <p class="vip-refund">Your CAD $2 is fully refundable.</p>
-            <a class="vip-skip" href="index.html">No thanks, take me back to the homepage</a>
+            <a class="vip-skip" href="index.html" data-cta="vip-skip">No thanks, take me back to the homepage</a>
         </div>
 
         <!-- ── SUCCESS (shown when Stripe redirects back with ?vip=success) ── -->
@@ -101,7 +101,7 @@
             <h1 class="section-heading">All Hail the New VIP!</h1>
             <p class="section-body">You're in. Keep an eye on your inbox: we'll email you your VIP Facebook group invite
                 and everything you need for launch day.</p>
-            <a class="btn-primary" href="index.html">Back to the Kingdom</a>
+            <a class="btn-primary" href="index.html" data-cta="vip-back">Back to the Kingdom</a>
         </div>
 
         <p class="vip-offer vip-fineprint">
@@ -112,13 +112,44 @@
     <script>
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Stripe redirects here with ?vip=success after a completed payment.
-        if (new URLSearchParams(window.location.search).get('vip') === 'success') {
+        var params = new URLSearchParams(window.location.search);
+        var dataLayer = window.dataLayer = window.dataLayer || [];
+
+        // EmailOctopus redirects here with ?signup=1 after a waitlist signup.
+        // Visits from other links (e.g. the homepage FAQ) don't carry the flag, so they aren't counted.
+        if (params.get('signup') === '1') {
+            dataLayer.push({ event: 'waitlist_signup' });
+        }
+
+        // Stripe redirects here with ?vip=success after a completed payment
+        // (and &session_id={CHECKOUT_SESSION_ID} if set in the Payment Link, used to de-duplicate in GA4).
+        if (params.get('vip') === 'success') {
             document.getElementById('vip').classList.add('is-vip');
-            (window.dataLayer = window.dataLayer || []).push({ event: 'vip_purchase' });
+            // Count the purchase only once per browser, so refreshing or revisiting
+            // the success page doesn't inflate VIP numbers. try/catch: storage can be blocked.
+            var alreadyCounted = false;
+            try { alreadyCounted = localStorage.getItem('kk_vip_purchase_tracked') === '1'; } catch (e) { }
+            if (!alreadyCounted) {
+                dataLayer.push({
+                    event: 'vip_purchase',
+                    transaction_id: params.get('session_id') || undefined,
+                    value: 2,
+                    currency: 'CAD'
+                });
+                try { localStorage.setItem('kk_vip_purchase_tracked', '1'); } catch (e) { }
+            }
             startPhotoShoot();
         } else {
             launchConfetti();
+        }
+
+        // Remove the signup flag from the address bar, so a refresh or a shared link doesn't count
+        // the signup twice. Other parameters are kept: vip=success keeps the success state, and
+        // session_id lets GA4 drop a repeated purchase (same transaction_id) after a refresh.
+        if (params.has('signup')) {
+            params.delete('signup');
+            var query = params.toString();
+            history.replaceState(null, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
         }
 
         // Paparazzi camera flashes around Popular Pop on the success state.

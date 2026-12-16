@@ -68,7 +68,7 @@
             <li><a href="#trailer">Videos</a></li>
             <li><a href="#gameplay">Gameplay</a></li>
         </ul>
-        <a class="nav-cta" href="#mc-waitlist">Get Early Bird</a>
+        <a class="nav-cta" data-cta="nav" href="#mc-waitlist">Get Early Bird</a>
     </nav>
 
     <!-- ── HERO ─────────────────────────────────────────────── -->
@@ -83,8 +83,8 @@
         <p class="hero-title1">RULE THE</p>
         <h1 class="hero-title2">KITCHEN KINGDOM</h1>
         <div class="hero-buttons">
-            <a class="btn-primary" href="#mc-waitlist">Get Early Bird Price</a>
-            <a class="btn-secondary" href="#trailer">Watch Videos</a>
+            <a class="btn-primary" data-cta="hero" href="#mc-waitlist">Get Early Bird Price</a>
+            <a class="btn-secondary" data-cta="hero-videos" href="#trailer">Watch Videos</a>
         </div>
         <div class="hero-badge">
             <img src="assets/saga-finalist.webp" alt="Finalist, SAGA – Swedish Annual Game Award 2026">
@@ -561,7 +561,7 @@
 
         <!-- CTA: scrolls back up to the waitlist form -->
         <section class="cta-row">
-            <a class="btn-primary" href="#mc-waitlist">Get Early Bird Price</a>
+            <a class="btn-primary" data-cta="after-testimonials" href="#mc-waitlist">Get Early Bird Price</a>
         </section>
 
         <!-- THE STORY -->
@@ -736,7 +736,7 @@
 
         <!-- CTA: scrolls back up to the waitlist form -->
         <section class="cta-row">
-            <a class="btn-primary" href="#mc-waitlist">Get Early Bird Price</a>
+            <a class="btn-primary" data-cta="after-features" href="#mc-waitlist">Get Early Bird Price</a>
         </section>
 
         <!-- ART BY DAN DAH -->
@@ -839,17 +839,30 @@
                     <details>
                         <summary>What's the VIP deposit?</summary>
                         <p>After signing up, you can become a VIP for CAD $2. It's fully refundable and gets you the
-                            lowest price on the campaign, your name in the rulebook, and the VIP Facebook group. Once you sign up for the early bird pricing, <a href="become-vip.html">you can upgrade to VIP at any time using this link.</a></p>
+                            lowest price on the campaign, your name in the rulebook, and the VIP Facebook group. Once you sign up for the early bird pricing, <a href="vip.html" data-cta="faq-vip">you can upgrade to VIP at any time using this link.</a></p>
                     </details>
                 </div>
                 <div class="dan-dah-salt">
                     <img src="assets/char-salt.webp" alt="Annoyed salt character">
                 </div>
             </div>
-            <a class="btn-primary" href="#mc-waitlist">Get Early Bird Price</a>
+            <a class="btn-primary" data-cta="end" href="#mc-waitlist">Get Early Bird Price</a>
         </section>
 
     </div><!-- /.page -->
+
+    <script>
+        // Analytics: tell GTM which FAQ question was opened (event "faq_open")
+        document.querySelectorAll('.faq details').forEach(function (d) {
+            d.addEventListener('toggle', function () {
+                if (!d.open) return;
+                (window.dataLayer = window.dataLayer || []).push({
+                    event: 'faq_open',
+                    faq_question: d.querySelector('summary').textContent.trim()
+                });
+            });
+        });
+    </script>
 
 </body>
 
