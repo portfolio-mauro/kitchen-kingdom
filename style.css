@@ -2726,3 +2726,59 @@ input:focus-visible,
     transition: none;
   }
 }
+
+/* ─── VIP SUCCESS: share + follow ────────────────────── */
+.vip-share,
+.vip-follow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  max-width: 680px;
+  text-align: center;
+}
+
+.vip-share h2 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.vip-share p,
+.vip-follow p {
+  font-size: 20px;
+  opacity: 0.85;
+  text-wrap: balance;
+}
+
+.vip-share .btn-secondary {
+  width: auto;
+  padding: 0 40px;
+}
+
+.vip-share-status:empty {
+  display: none;
+}
+
+.vip-follow .social-row {
+  justify-content: center;
+}
+
+.vip-success .vip-skip {
+  margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+  .vip-share h2 {
+    font-size: 24px;
+  }
+
+  .vip-share p,
+  .vip-follow p {
+    font-size: 17px;
+  }
+
+  .vip-share .btn-secondary {
+    width: 100%;
+  }
+}

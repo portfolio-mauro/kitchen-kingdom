@@ -99,9 +99,38 @@
             </div>
             <p class="vip-pre">PAYMENT RECEIVED</p>
             <h1 class="section-heading">All Hail the New VIP!</h1>
-            <p class="section-body">You're in. Keep an eye on your inbox: we'll email you your VIP Facebook group invite
-                and everything you need for launch day.</p>
-            <a class="btn-primary" href="index.html" data-cta="vip-back">Back to the Kingdom</a>
+            <p class="section-body">You're in. Join the VIP Facebook group now, and keep an eye on your inbox for
+                everything you need for launch day.</p>
+            <a class="btn-primary" href="https://www.facebook.com/groups/1962659664713814" target="_blank"
+                rel="noopener" data-cta="vip-group">Join the VIP Group</a>
+
+            <div class="vip-share">
+                <h2>Bring Your Crew to the Kitchen</h2>
+                <p>Know someone who'd love knocking your die out of the pan? Send them the early bird link.</p>
+                <button type="button" class="btn-secondary" id="vip-share-btn" data-cta="vip-share">Share with
+                    Friends</button>
+                <p class="vip-share-status" id="vip-share-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="vip-follow">
+                <p>Follow along for sneak peeks before launch:</p>
+                <div class="social-row">
+                    <a href="https://www.instagram.com/neverplayedgamez/" target="_blank" rel="noopener"
+                        class="social-icon" data-cta="vip-follow-instagram" aria-label="Never Played Games on Instagram">
+                        <img src="assets/instagram.svg" alt="">
+                    </a>
+                    <a href="https://www.tiktok.com/@never.played.game" target="_blank" rel="noopener"
+                        class="social-icon" data-cta="vip-follow-tiktok" aria-label="Never Played Games on TikTok">
+                        <img src="assets/tiktok-brands-solid-full.svg" alt="">
+                    </a>
+                    <a href="https://www.facebook.com/neverplayedgames" target="_blank" rel="noopener"
+                        class="social-icon" data-cta="vip-follow-facebook" aria-label="Never Played Games on Facebook">
+                        <img src="assets/facebook.svg" alt="">
+                    </a>
+                </div>
+            </div>
+
+            <a class="vip-skip" href="index.html" data-cta="vip-back">Back to the Kingdom</a>
         </div>
 
         <p class="vip-offer vip-fineprint">
@@ -151,6 +180,38 @@
             var query = params.toString();
             history.replaceState(null, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
         }
+
+        // "Share with Friends": the phone's share menu where available, otherwise copy the link.
+        // The shared link carries UTM tags so GA4 shows signups that came from VIP shares.
+        (function () {
+            var btn = document.getElementById('vip-share-btn');
+            var status = document.getElementById('vip-share-status');
+            if (!btn) return;
+            var shareUrl = 'https://kitchen-kingdom.com/?utm_source=vip_share&utm_medium=referral&utm_campaign=vip_success';
+            var shareText = 'Kitchen Kingdom: a chaotic dexterity board game where you don\'t roll your dice, you throw them. ' +
+                'Sign up to be first in line for early bird pricing:';
+
+            function tracked(method) {
+                dataLayer.push({ event: 'share', method: method, content_type: 'vip_referral' });
+            }
+
+            btn.addEventListener('click', function () {
+                if (navigator.share) {
+                    navigator.share({ title: 'Kitchen Kingdom', text: shareText, url: shareUrl })
+                        .then(function () { tracked('native'); })
+                        .catch(function () { /* share sheet closed: nothing to do */ });
+                } else if (navigator.clipboard) {
+                    navigator.clipboard.writeText(shareUrl).then(function () {
+                        status.textContent = 'Link copied! Paste it to your friends.';
+                        tracked('copy_link');
+                    }, function () {
+                        status.textContent = 'Copy this link: ' + shareUrl;
+                    });
+                } else {
+                    status.textContent = 'Copy this link: ' + shareUrl;
+                }
+            });
+        })();
 
         // Paparazzi camera flashes around Popular Pop on the success state.
         function startPhotoShoot() {
