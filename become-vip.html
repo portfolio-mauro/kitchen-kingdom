@@ -18,7 +18,7 @@
     <meta name="robots" content="noindex">
     <title>Become a VIP | Kitchen Kingdom</title>
     <meta name="description"
-        content="You're on the Kitchen Kingdom waitlist. For $2, unlock the best discount on the Kickstarter campaign, the private VIP Facebook group and your name in the rulebook.">
+        content="You're on the Kitchen Kingdom waitlist. For $1, unlock the best discount on the Kickstarter campaign, the private VIP Facebook group and your name in the rulebook.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,700;1,400;1,700&display=swap"
@@ -55,7 +55,7 @@
             <img class="vip-character" src="assets/char-pizza.webp" alt="Party Pizza cheering">
             <p class="vip-pre">YOU'RE FIRST IN LINE FOR THE EARLY BIRD PRICING!</p>
             <h1 class="section-heading">Want an even better deal?</h1>
-            <p class="section-body">For a refundable CAD $2, become a Kitchen Kingdom VIP and claim the best perks before we launch on Kickstarter.</p>
+            <p class="section-body">For a refundable USD $1, become a Kitchen Kingdom VIP and claim the best perks before we launch on Kickstarter.</p>
         </div>
 
         <ul class="vip-offer vip-perks">
@@ -98,11 +98,11 @@
             </stripe-buy-button>
             -->
 
-            <!-- Stripe Payment Link (LIVE, plink_1UfrdTPH4I1weWzSRL1D6Cwx).
+            <!-- Stripe Payment Link (LIVE, USD $1).
                  Sandbox test link for local testing: https://buy.stripe.com/test_5kQ14p5HMcuK2nV5UYdwc00 -->
-            <a class="btn-primary" id="vip-buy" data-cta="vip-buy" href="https://buy.stripe.com/fZu3cxb2n3HM3wqchP0x200">Become a
-                VIP for $2</a>
-            <p class="vip-refund">Your CAD $2 is fully refundable.</p>
+            <a class="btn-primary" id="vip-buy" data-cta="vip-buy" href="https://buy.stripe.com/dRm14p4DZemq7MG81z0x201">Become a
+                VIP for $1</a>
+            <p class="vip-refund">Your USD $1 is fully refundable.</p>
             <a class="vip-skip" href="index.html" data-cta="vip-skip">No thanks, take me back to the homepage</a>
         </div>
 
@@ -177,8 +177,8 @@
                 dataLayer.push({
                     event: 'vip_purchase',
                     transaction_id: params.get('session_id') || undefined,
-                    value: 2,
-                    currency: 'CAD'
+                    value: 1,
+                    currency: 'USD'
                 });
                 try { localStorage.setItem('kk_vip_purchase_tracked', '1'); } catch (e) { }
             }
