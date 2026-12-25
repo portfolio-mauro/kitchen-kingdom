@@ -1133,7 +1133,8 @@ body {
   width: 100%;
 }
 
-.aim-sticker img {
+.aim-sticker img,
+.aim-sticker video {
   width: 100%;
   height: auto;
   display: block;

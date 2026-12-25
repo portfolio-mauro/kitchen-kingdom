@@ -674,8 +674,9 @@
             </div>
             <div class="aim-sticker-wrap">
                 <div class="aim-sticker">
-                    <img loading="lazy" src="assets/Frying-Pan.webp"
-                        alt="Circular aim target sticker used when throwing dice to determine attack bonuses">
+                    <!-- File is attached by the script at the bottom: transparent webm, or the gif after page load where webm transparency isn't supported -->
+                    <video class="dice-roll" muted loop playsinline aria-label="Animated dice being rolled to determine attack bonuses"
+                        data-src-webm="assets/Dice_roll.webm" data-src-gif="assets/Dice_roll.gif"></video>
                 </div>
             </div>
         </section>
@@ -920,6 +921,34 @@
             if (mobile.matches || document.readyState === 'complete') load();
             else window.addEventListener('load', load);
             (mobile.addEventListener ? mobile.addEventListener('change', load) : mobile.addListener(load));
+        })();
+
+        // Dice roll sticker: transparent webm where supported. Safari and every iOS browser (WebKit)
+        // play webm but draw the transparent background black, so they get the gif once the page has loaded.
+        (function () {
+            var video = document.querySelector('.dice-roll');
+            if (!video) return;
+            var ua = navigator.userAgent;
+            var webkitOnly = /AppleWebKit/.test(ua) && !/Chrome\//.test(ua); // Safari, iOS Chrome/Firefox/etc.
+            var canWebm = !!video.canPlayType('video/webm');
+
+            if (canWebm && !webkitOnly) {
+                video.src = video.getAttribute('data-src-webm');
+                video.autoplay = true;
+                var p = video.play();
+                if (p && p.catch) p.catch(function () {});
+                return;
+            }
+
+            function swapToGif() {
+                var img = new Image();
+                img.src = video.getAttribute('data-src-gif');
+                img.alt = video.getAttribute('aria-label');
+                img.className = video.className;
+                video.parentNode.replaceChild(img, video);
+            }
+            if (document.readyState === 'complete') swapToGif();
+            else window.addEventListener('load', swapToGif);
         })();
 
         // Analytics: tell GTM which FAQ question was opened (event "faq_open")
