@@ -75,19 +75,31 @@
     <section class="hero">
         <div class="hero-bg">
             <picture>
-                <source srcset="assets/background_mobile.webp" media="(max-width: 600px)">
-                <img src="assets/background.webp" alt="Stacks of plates and dishes covering the kitchen walls">
+                <source srcset="assets/Website_Hero_Mobile_Thumbnail.webp" media="(max-width: 767px)">
+                <img src="assets/Website_Hero_Desktop_Thumbnail.webp" alt="Stacks of plates and dishes covering the kitchen walls">
             </picture>
+            <!-- Source is picked by script below, so each device only downloads its own video -->
+            <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"
+                data-src-mobile="assets/Website_Hero_Mobile.mp4"
+                data-poster-mobile="assets/Website_Hero_Mobile_Thumbnail.webp"
+                data-src-desktop="assets/Website_Hero_Desktop.mp4"
+                data-poster-desktop="assets/Website_Hero_Desktop_Thumbnail.webp"></video>
         </div>
+        <button class="hero-video-toggle" type="button" aria-label="Pause background video" aria-pressed="false">
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        </button>
         <p class="hero-pre">THROW DICE, LAUGH HARD,</p>
-        <p class="hero-title1">RULE THE</p>
-        <h1 class="hero-title2">KITCHEN KINGDOM</h1>
+        <div class="hero-heading">
+            <p class="hero-title1">RULE THE</p>
+            <h1 class="hero-title2">KITCHEN KINGDOM</h1>
+            <div class="hero-badge">
+                <img src="assets/saga-finalist-small.webp" alt="Finalist, SAGA – Swedish Annual Game Award 2026">
+            </div>
+        </div>
         <div class="hero-buttons">
             <a class="btn-primary" data-cta="hero" href="#mc-waitlist">Get Early Bird Price</a>
             <a class="btn-secondary" data-cta="hero-videos" href="#trailer">Watch Videos</a>
-        </div>
-        <div class="hero-badge">
-            <img src="assets/saga-finalist-small.webp" alt="Finalist, SAGA – Swedish Annual Game Award 2026">
         </div>
     </section>
 
@@ -851,6 +863,65 @@
     <script async src="https://www.instagram.com/embed.js"></script>
 
     <script>
+        // Hero video: mobile or desktop file by screen width, autoplay muted + loop, pause/play toggle
+        (function () {
+            var video = document.querySelector('.hero-video');
+            var btn = document.querySelector('.hero-video-toggle');
+            if (!video || !btn) return;
+            var mobile = window.matchMedia('(max-width: 767px)');
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+            var userPaused = reduced.matches;
+            var current = null; // 'mobile' | 'desktop' once a file is attached
+
+            function setState(paused) {
+                btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+                btn.classList.toggle('is-paused', paused);
+            }
+
+            function play() {
+                var p = video.play();
+                if (p && p.catch) p.catch(function () { userPaused = true; setState(true); });
+            }
+
+            // Attach the right file for the current screen size (also swaps on resize across 767px)
+            function load() {
+                var v = mobile.matches ? 'mobile' : 'desktop';
+                if (v === current) return;
+                current = v;
+                video.classList.remove('is-ready');
+                video.poster = video.getAttribute('data-poster-' + v);
+                video.src = video.getAttribute('data-src-' + v);
+                video.preload = userPaused ? 'metadata' : 'auto';
+                if (!userPaused) play();
+            }
+
+            video.addEventListener('loadeddata', function () { video.classList.add('is-ready'); });
+
+            btn.addEventListener('click', function () {
+                userPaused = !userPaused;
+                if (!current) load();
+                if (userPaused) video.pause(); else play();
+                setState(userPaused);
+            });
+
+            // Pause when the hero is off screen, resume when back (unless the user paused it)
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    if (!current) return;
+                    if (entries[0].isIntersecting) { if (!userPaused) play(); }
+                    else video.pause();
+                }).observe(video);
+            }
+
+            setState(userPaused);
+
+            // Mobile loads right away; desktop waits until the rest of the page has loaded
+            if (mobile.matches || document.readyState === 'complete') load();
+            else window.addEventListener('load', load);
+            (mobile.addEventListener ? mobile.addEventListener('change', load) : mobile.addListener(load));
+        })();
+
         // Analytics: tell GTM which FAQ question was opened (event "faq_open")
         document.querySelectorAll('.faq details').forEach(function (d) {
             d.addEventListener('toggle', function () {

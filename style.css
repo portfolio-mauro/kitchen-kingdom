@@ -305,16 +305,6 @@ body {
   cursor: pointer;
 }
 
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .hero-badge {
   position: absolute;
   right: 64px;
@@ -328,7 +318,6 @@ body {
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
-  animation: spin-slow 240s linear infinite;
 }
 
 /* ─── GAME INFO ───────────────────────────────────────── */
@@ -2398,6 +2387,139 @@ input:focus-visible,
   }
 }
 
+/* ─── HERO VIDEO ─────────────────────────────────────── */
+/* The thumbnail in <picture> shows first; the video fades in once it has a frame */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero-video.is-ready {
+  opacity: 1;
+}
+
+.hero-video-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 40px;
+  top: 120px; /* clears the fixed nav */
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(10, 14, 24, 0.55);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.hero-video-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.hero-video-toggle .icon-play,
+.hero-video-toggle.is-paused .icon-pause {
+  display: none;
+}
+
+.hero-video-toggle.is-paused .icon-play {
+  display: block;
+}
+
+.hero-video-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    transition: none;
+  }
+}
+
+/* Desktop: keep the left-aligned copy readable over the footage */
+@media (min-width: 768px) {
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(10, 14, 24, 0.6) 0%, rgba(10, 14, 24, 0.3) 40%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-pre,
+  .hero-title1,
+  .hero-title2 {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 3px 16px rgba(0, 0, 0, 0.75), 0 0 36px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-buttons a {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-video-toggle {
+    right: 16px;
+    top: 70px;
+  }
+
+  /* Keep copy readable over moving footage */
+  .hero::after {
+    background: linear-gradient(to bottom, rgba(10, 14, 24, 0.15) 0%, transparent 25%, rgba(10, 14, 24, 0.55) 55%, rgba(10, 14, 24, 0.85) 100%);
+  }
+
+  .hero-pre,
+  .hero-title1,
+  .hero-title2 {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-buttons a {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-badge img {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  }
+
+  /* SAGA badge sits to the right of the main title */
+  .hero-heading {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+  }
+
+  .hero-heading .hero-title1,
+  .hero-heading .hero-title2 {
+    grid-column: 1;
+  }
+
+  .hero .hero-heading .hero-badge {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: static;
+    width: 68px;
+    height: 76px;
+  }
+}
+
 @media (max-width: 767px) {
   .page > .waitlist-section:first-child {
     margin-top: 48px;
@@ -2843,5 +2965,143 @@ input:focus-visible,
 
   .vip-proof-quote p {
     font-size: 18px;
+  }
+}
+
+/* ─── HERO FITS THE SCREEN (tablet + desktop) ────────── */
+/* The hero fills the visible window (capped at the original design heights) and the
+   copy is stacked up from the bottom, so the title and buttons are always on screen.
+   Phones in portrait keep their own layout (max-width: 767px above). */
+@media (min-width: 768px) {
+  .hero {
+    --hero-pb: clamp(32px, 15vh, 155px);
+    height: min(100vh, 986px);
+    height: min(100svh, 986px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 66px var(--hero-pb);
+  }
+
+  .hero-pre,
+  .hero-title1,
+  .hero-title2,
+  .hero-buttons {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+
+  /* Same spacing as the original fixed positions */
+  .hero-title1 {
+    margin-top: 14px;
+  }
+
+  .hero-title2 {
+    margin-top: -8px;
+  }
+
+  .hero-buttons {
+    margin-top: 48px;
+  }
+
+  /* Badge stays on the right, lined up with the buttons */
+  .hero-badge {
+    top: auto;
+    bottom: calc(var(--hero-pb) + 8px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+  .hero {
+    --hero-pb: clamp(32px, 15vh, 124px);
+    height: min(100vh, 800px);
+    height: min(100svh, 800px);
+  }
+
+  .hero-title1 {
+    margin-top: 5px;
+  }
+
+  .hero-title2 {
+    margin-top: -2px;
+  }
+}
+
+/* Short windows (small laptops, phones in landscape): scale the copy down to fit */
+@media (min-width: 768px) and (max-height: 700px) {
+  .hero-pre {
+    font-size: 24px;
+  }
+
+  .hero-title1,
+  .hero-title2 {
+    font-size: 46px;
+  }
+
+  .hero-title1 {
+    margin-top: 6px;
+  }
+
+  .hero-title2 {
+    margin-top: -4px;
+  }
+
+  .hero-buttons {
+    margin-top: 28px;
+  }
+
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-secondary {
+    font-size: 18px;
+    min-width: 170px;
+    width: auto;
+    height: 52px;
+    padding: 0 24px;
+  }
+
+  .hero-badge {
+    width: 84px;
+    height: 94px;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 450px) {
+  .hero {
+    --hero-pb: 20px;
+  }
+
+  .hero-pre {
+    font-size: 16px;
+  }
+
+  .hero-title1,
+  .hero-title2 {
+    font-size: 32px;
+  }
+
+  .hero-title1 {
+    margin-top: 2px;
+  }
+
+  .hero-title2 {
+    margin-top: -2px;
+  }
+
+  .hero-buttons {
+    margin-top: 16px;
+  }
+
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-secondary {
+    font-size: 15px;
+    min-width: 140px;
+    height: 42px;
+    padding: 0 18px;
+  }
+
+  .hero-badge {
+    width: 62px;
+    height: 70px;
   }
 }
