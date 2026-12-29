@@ -2,6 +2,12 @@
 <html lang="en">
 
 <head>
+    <!-- Cookie consent: must stay ABOVE Google Tag Manager. It sets Google Consent Mode defaults and
+         loads the Meta Pixel (data-meta-pixel) only after a visitor allows marketing cookies. -->
+    <link rel="stylesheet" href="assets/vendor/cookieconsent/cookieconsent.css">
+    <script src="assets/vendor/cookieconsent/cookieconsent.umd.js" defer></script>
+    <script src="consent.js" data-meta-pixel="1666771698558389"></script>
+
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
@@ -153,6 +159,10 @@
 
     </main>
 
+    <footer class="site-footer">
+        <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">Cookie settings</button>
+    </footer>
+
     <script>
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -163,6 +173,8 @@
         // Visits from other links (e.g. the homepage FAQ) don't carry the flag, so they aren't counted.
         if (params.get('signup') === '1') {
             dataLayer.push({ event: 'waitlist_signup' });
+            // Meta Lead (consent.js sends it once marketing cookies are allowed)
+            if (window.kkPixelTrack) window.kkPixelTrack('Lead', { content_name: 'waitlist' });
         }
 
         // Stripe redirects here with ?vip=success after a completed payment
@@ -180,6 +192,8 @@
                     value: 1,
                     currency: 'USD'
                 });
+                // Meta Purchase (consent.js sends it once marketing cookies are allowed)
+                if (window.kkPixelTrack) window.kkPixelTrack('Purchase', { value: 1, currency: 'USD', content_name: 'vip' });
                 try { localStorage.setItem('kk_vip_purchase_tracked', '1'); } catch (e) { }
             }
             startPhotoShoot();

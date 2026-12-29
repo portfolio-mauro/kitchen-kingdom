@@ -3106,3 +3106,73 @@ input:focus-visible,
     height: 70px;
   }
 }
+
+/* ─── COOKIE CONSENT (theme for assets/vendor/cookieconsent) ── */
+.cc--kk #cc-main {
+  --cc-font-family: 'Raleway', sans-serif;
+  --cc-modal-border-radius: 16px;
+  --cc-btn-border-radius: 100px;
+  --cc-bg: #1d1d1d;
+  --cc-primary-color: #ffffff;
+  --cc-secondary-color: #dddddd;
+  --cc-link-color: #71dbff;
+  --cc-btn-primary-bg: var(--red);
+  --cc-btn-primary-color: #ffffff;
+  --cc-btn-primary-border-color: var(--red);
+  --cc-btn-primary-hover-bg: #d14b4b;
+  --cc-btn-primary-hover-color: #ffffff;
+  --cc-btn-primary-hover-border-color: #d14b4b;
+  --cc-btn-secondary-bg: rgba(38, 45, 58, 0.9);
+  --cc-btn-secondary-color: #ffffff;
+  --cc-btn-secondary-border-color: var(--nav-border);
+  --cc-btn-secondary-hover-bg: #262d3a;
+  --cc-btn-secondary-hover-color: #ffffff;
+  --cc-btn-secondary-hover-border-color: #b1b1b1;
+  --cc-separator-border-color: #3a3f4b;
+  --cc-toggle-on-bg: #71dbff;
+  --cc-toggle-off-bg: #525a6e;
+  --cc-toggle-on-knob-bg: #1d1d1d;
+  --cc-toggle-off-knob-bg: #ffffff;
+  --cc-toggle-readonly-bg: #3a3f4b;
+  --cc-toggle-readonly-knob-bg: #b1b1b1;
+  --cc-cookie-category-block-bg: #262d3a;
+  --cc-cookie-category-block-border: #3a3f4b;
+  --cc-cookie-category-block-hover-bg: #2c3443;
+  --cc-cookie-category-block-hover-border: #525a6e;
+  --cc-cookie-category-expanded-block-bg: #262d3a;
+  --cc-cookie-category-expanded-block-hover-bg: #2c3443;
+  --cc-overlay-bg: rgba(0, 0, 0, 0.65);
+  --cc-footer-bg: #262d3a;
+  --cc-footer-color: #dddddd;
+  --cc-footer-border-color: #3a3f4b;
+}
+
+.cc--kk #cc-main .cm__btn,
+.cc--kk #cc-main .pm__btn {
+  font-weight: 700;
+}
+
+/* ─── SITE FOOTER (cookie settings link) ───────────────── */
+.site-footer {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+
+.cookie-settings-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #dddddd;
+  opacity: 0.8;
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cookie-settings-link:hover,
+.cookie-settings-link:focus-visible {
+  opacity: 1;
+  color: #ffffff;
+}

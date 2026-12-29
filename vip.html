@@ -2,6 +2,12 @@
 <html lang="en">
 
 <head>
+    <!-- Cookie consent: must stay ABOVE Google Tag Manager. It sets Google Consent Mode defaults and
+         loads the Meta Pixel (data-meta-pixel) only after a visitor allows marketing cookies. -->
+    <link rel="stylesheet" href="assets/vendor/cookieconsent/cookieconsent.css">
+    <script src="assets/vendor/cookieconsent/cookieconsent.umd.js" defer></script>
+    <script src="consent.js" data-meta-pixel="1666771698558389"></script>
+
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
@@ -105,6 +111,10 @@
             Payments are processed securely by Stripe.</p>
 
     </main>
+
+    <footer class="site-footer">
+        <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">Cookie settings</button>
+    </footer>
 
 </body>
 

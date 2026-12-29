@@ -2,6 +2,12 @@
 <html lang="en">
 
 <head>
+    <!-- Cookie consent: must stay ABOVE Google Tag Manager. It sets Google Consent Mode defaults and
+         loads the Meta Pixel (data-meta-pixel) only after a visitor allows marketing cookies. -->
+    <link rel="stylesheet" href="assets/vendor/cookieconsent/cookieconsent.css">
+    <script src="assets/vendor/cookieconsent/cookieconsent.umd.js" defer></script>
+    <script src="consent.js" data-meta-pixel="1666771698558389"></script>
+
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
@@ -76,7 +82,8 @@
         <div class="hero-bg">
             <picture>
                 <source srcset="assets/Website_Hero_Mobile_Thumbnail.webp" media="(max-width: 767px)">
-                <img src="assets/Website_Hero_Desktop_Thumbnail.webp" alt="Stacks of plates and dishes covering the kitchen walls">
+                <img src="assets/Website_Hero_Desktop_Thumbnail.webp"
+                    alt="Stacks of plates and dishes covering the kitchen walls">
             </picture>
             <!-- Source is picked by script below, so each device only downloads its own video -->
             <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"
@@ -86,8 +93,13 @@
                 data-poster-desktop="assets/Website_Hero_Desktop_Thumbnail.webp"></video>
         </div>
         <button class="hero-video-toggle" type="button" aria-label="Pause background video" aria-pressed="false">
-            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+            </svg>
         </button>
         <p class="hero-pre">THROW DICE, LAUGH HARD,</p>
         <div class="hero-heading">
@@ -109,7 +121,8 @@
         <!-- WAITLIST FORM -->
         <section class="waitlist-section" id="mc-waitlist">
             <h2 class="section-heading"><!--Enter the Giveaway & -->Get the Early Bird Price</h2>
-            <p class="section-body">Sign up and be first in line for early bird pricing when we launch on Kickstarter.</p>
+            <p class="section-body">Sign up and be first in line for early bird pricing when we launch on Kickstarter.
+            </p>
             <p class="launch-date">Launching on Kickstarter in March 2027</p>
             <script async src="https://eocampaign1.com/form/35eee478-516c-11f1-b558-67defba4d3c4.js"
                 data-form="35eee478-516c-11f1-b558-67defba4d3c4"></script>
@@ -178,7 +191,8 @@
                     <img loading="lazy" src="assets/char-yogurt.webp" alt="Yogurt — a playable hero character piece">
                 </div>
                 <div class="char char-eggplant">
-                    <img loading="lazy" src="assets/char-eggplant.webp" alt="Eggplant — a playable hero character piece">
+                    <img loading="lazy" src="assets/char-eggplant.webp"
+                        alt="Eggplant — a playable hero character piece">
                 </div>
                 <div class="char char-pizza">
                     <img loading="lazy" src="assets/char-pizza.webp" alt="Pizza — a playable hero character piece">
@@ -529,7 +543,7 @@
                     <p style="margin: 20px 0 0 0;">Prototype October 2026.</p>
                     <br>
                     <iframe width="560" height="315"
-                        src="https://www.youtube.com/embed/EDNZMz2XuRI?si=99doKXdBwDoAZtjj&amp;start=196"
+                        src="https://www.youtube-nocookie.com/embed/EDNZMz2XuRI?si=99doKXdBwDoAZtjj&amp;start=196"
                         title="YouTube video player" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -606,7 +620,8 @@
                         alt="Players gathered around the Kitchen Kingdom board at a convention playtest">
                 </div>
                 <div class="photo photo-w3">
-                    <img loading="lazy" src="assets/Website_3.webp" alt="Close-up of a player holding Kitchen Kingdom action cards">
+                    <img loading="lazy" src="assets/Website_3.webp"
+                        alt="Close-up of a player holding Kitchen Kingdom action cards">
                 </div>
                 <div class="photo photo-w4">
                     <img loading="lazy" src="assets/Website_4.webp"
@@ -631,7 +646,8 @@
             <div class="feature-text">
                 <h2 class="section-heading">
                     Every
-                    <span class="kk-icon kk-action c-red" aria-hidden="true"></span> <span class="c-red">Action</span> Card
+                    <span class="kk-icon kk-action c-red" aria-hidden="true"></span> <span class="c-red">Action</span>
+                    Card
                     Is a Choice
                 </h2>
                 <p class="section-body">
@@ -675,7 +691,8 @@
             <div class="aim-sticker-wrap">
                 <div class="aim-sticker">
                     <!-- File is attached by the script at the bottom: transparent webm, or the gif after page load where webm transparency isn't supported -->
-                    <video class="dice-roll" muted loop playsinline aria-label="Animated dice being rolled to determine attack bonuses"
+                    <video class="dice-roll" muted loop playsinline
+                        aria-label="Animated dice being rolled to determine attack bonuses"
                         data-src-webm="assets/Dice_roll.webm" data-src-gif="assets/Dice_roll.gif"></video>
                 </div>
             </div>
@@ -693,7 +710,8 @@
             </div>
             <div class="feature-text">
                 <h2 class="section-heading">
-                    <span class="kk-icon kk-event c-green" aria-hidden="true"></span> <span class="c-green">Events</span>
+                    <span class="kk-icon kk-event c-green" aria-hidden="true"></span> <span
+                        class="c-green">Events</span>
                     That Rewrite the Rules Every Round
                 </h2>
                 <p class="section-body">
@@ -711,7 +729,8 @@
                         class="c-dark-blue">Upgrade</span> Your Hero
                 </h2>
                 <p class="section-body">
-                    Spend <span class="kk-icon kk-ice c-purple" aria-hidden="true"></span> <span class="c-purple fw-bold">Ice
+                    Spend <span class="kk-icon kk-ice c-purple" aria-hidden="true"></span> <span
+                        class="c-purple fw-bold">Ice
                         Cubes</span> to
                     permanently (or until they're stolen 😜) improve your rolls or your pick-ups. Or do you rather save
                     them to forge
@@ -758,8 +777,10 @@
                     user experience and service design and a background in user research and playtesting, including
                     work on the mobile game Jurassic World Alive.</p>
                 <p class="section-body">Illustrator <a href="http://instagram.com/dandah.art" target="_blank"
-                        aria-label="Dan Dah on Instagram">Dan Dah</a> brings the kitchen to life with his whimsical, humorous characters.
-                    Among many other amazing projects, he has illustrated the card game "Schimmel Nochmals" and the children's book "Sternen-Auge und Venus-Stern".
+                        aria-label="Dan Dah on Instagram">Dan Dah</a> brings the kitchen to life with his whimsical,
+                    humorous characters.
+                    Among many other amazing projects, he has illustrated the card game "Schimmel Nochmals" and the
+                    children's book "Sternen-Auge und Venus-Stern".
                 </p>
                 <p class="section-body">
                     The 200-ish playtests, plenty of conventions and design events, and a spot as a 2026 SAGA finalist,
@@ -804,7 +825,8 @@
                     </a>
                     <a href="https://www.tiktok.com/@never.played.game" target="_blank" class="social-icon"
                         aria-label="Never Played Games on TikTok">
-                        <img loading="lazy" src="assets/tiktok-brands-solid-full.svg" alt="Never Played Games on TikTok">
+                        <img loading="lazy" src="assets/tiktok-brands-solid-full.svg"
+                            alt="Never Played Games on TikTok">
                     </a>
                     <a href="https://www.facebook.com/neverplayedgames" target="_blank" class="social-icon"
                         aria-label="Never Played Games on Facebook">
@@ -848,7 +870,9 @@
                     <details>
                         <summary>What's the VIP deposit?</summary>
                         <p>After signing up, you can become a VIP for USD $1. It's fully refundable and gets you the
-                            lowest price on the campaign, your name in the rulebook, and the VIP Facebook group. Once you sign up for the early bird pricing, <a href="vip.html" data-cta="faq-vip">you can upgrade to VIP at any time using this link.</a></p>
+                            lowest price on the campaign, your name in the rulebook, and the VIP Facebook group. Once
+                            you sign up for the early bird pricing, <a href="vip.html" data-cta="faq-vip">you can
+                                upgrade to VIP at any time using this link.</a></p>
                     </details>
                 </div>
                 <div class="dan-dah-salt">
@@ -859,6 +883,10 @@
         </section>
 
     </div><!-- /.page -->
+
+    <footer class="site-footer">
+        <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">Cookie settings</button>
+    </footer>
 
     <!-- Instagram embeds: one script for all of them, loaded last so it doesn't hold up the page -->
     <script async src="https://www.instagram.com/embed.js"></script>
@@ -936,7 +964,7 @@
                 video.src = video.getAttribute('data-src-webm');
                 video.autoplay = true;
                 var p = video.play();
-                if (p && p.catch) p.catch(function () {});
+                if (p && p.catch) p.catch(function () { });
                 return;
             }
 
