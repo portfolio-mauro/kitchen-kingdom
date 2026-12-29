@@ -3157,6 +3157,8 @@ input:focus-visible,
   display: flex;
   justify-content: center;
   padding: 24px 16px 40px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
 }
 
 .cookie-settings-link {
