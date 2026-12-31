@@ -118,6 +118,16 @@
         <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">Cookie settings</button>
     </footer>
 
+    <script>
+        // Meta events (consent.js sends them once marketing cookies are allowed)
+        if (window.kkPixelTrack) {
+            window.kkPixelTrack('ViewContent', { content_name: 'vip', value: 1, currency: 'USD' });
+            document.getElementById('vip-buy').addEventListener('click', function () {
+                window.kkPixelTrack('InitiateCheckout', { content_name: 'vip', value: 1, currency: 'USD' });
+            });
+        }
+    </script>
+
 </body>
 
 </html>

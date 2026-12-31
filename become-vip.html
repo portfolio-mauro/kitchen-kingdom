@@ -200,6 +200,13 @@
             }
             startPhotoShoot();
         } else {
+            // Meta: VIP offer seen, and the pay button clicked (on the way to Stripe)
+            if (window.kkPixelTrack) {
+                window.kkPixelTrack('ViewContent', { content_name: 'vip', value: 1, currency: 'USD' });
+                document.getElementById('vip-buy').addEventListener('click', function () {
+                    window.kkPixelTrack('InitiateCheckout', { content_name: 'vip', value: 1, currency: 'USD' });
+                });
+            }
             launchConfetti();
         }
 
