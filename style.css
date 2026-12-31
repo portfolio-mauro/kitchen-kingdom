@@ -497,20 +497,16 @@ body {
   max-width: 400px;
 }
 
-@media (min-width: 768px) {
-  .video-row--playthrough {
-    margin-top: 20px;
-  }
+/* Landscape (16:9) video on its own full-width row */
+.video-col--wide {
+  flex: 0 0 100%;
+  max-width: 1067px;
 }
 
-/* Instagram sets its own inline white background once an embed successfully
-   renders (marking the element with this class) — override it so the embed
-   blends with the page. The unrendered .instagram-media fallback card keeps
-   its inline white background so it still reads correctly if the embed fails
-   to load. */
-.instagram-media-rendered,
-.instagram-media-rendered iframe {
-  background: transparent !important;
+#trailer .video-col--wide video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
 }
 
 /* ─── TESTIMONIALS ────────────────────────────────────── */
@@ -1598,15 +1594,6 @@ body {
 
 /* ── Mobile (< 768px) ──────────────────────────────────── */
 @media (max-width: 767px) {
-
-  /* Video embeds — cap YouTube iframe width so it never exceeds the viewport,
-     keeping the same 16:9 aspect ratio as desktop (560x315) */
-  .youtube iframe {
-    max-width: 94vw;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
 
   /* Navbar */
   .navbar {
