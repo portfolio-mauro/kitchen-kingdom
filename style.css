@@ -2374,7 +2374,7 @@ input:focus-visible,
   margin-top: 96px;
 }
 
-/* "Get Early Bird Price" is longer than the old label: let the hero button grow */
+/* Let the hero button grow to fit longer labels */
 .hero-buttons .btn-primary {
   width: auto;
   min-width: 233px;
@@ -2707,7 +2707,7 @@ input:focus-visible,
 }
 
 /* ─── MID-PAGE CTAs ──────────────────────────────────── */
-/* Extra "Get Early Bird Price" buttons between sections. The negative margin
+/* Extra "Get Discount" buttons between sections. The negative margin
    pulls each button closer to the section above, so it doesn't float alone
    in the big .page gap. */
 .cta-row {
@@ -3145,6 +3145,11 @@ input:focus-visible,
   --cc-footer-bg: #262d3a;
   --cc-footer-color: #dddddd;
   --cc-footer-border-color: #3a3f4b;
+}
+
+/* Category rows: smaller corners than the pill buttons, so they look right when opened */
+.cc--kk #cc-main .pm__section--toggle {
+  --cc-btn-border-radius: 12px;
 }
 
 .cc--kk #cc-main .cm__btn,
